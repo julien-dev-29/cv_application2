@@ -1,27 +1,34 @@
+import type React from "react";
+import type { EducationalInformation } from "../../types";
+import type { SetStateAction } from "react";
+import { EducationalForm } from "../forms/EducationalForm";
 import { motion } from "motion/react";
-import { Heading } from "../atoms/Heading";
+import { Colors } from "../../colors";
 
-export const Educational = ({}) => {
+export const Educational = ({
+  educationalInformation,
+  setEducationalInformation,
+}: {
+  educationalInformation: EducationalInformation;
+  setEducationalInformation: React.Dispatch<
+    SetStateAction<EducationalInformation>
+  >;
+}) => {
   return (
     <motion.section
-      initial={{
-        scale: 0,
-      }}
-      animate={{
-        scale: 1,
-      }}
-      transition={{
-        duration: 0.3,
-      }}
+      initial={{ scale: 0 }}
+      animate={{ scale: 1 }}
+      transition={{ duration: 0.2 }}
       style={{
-        width: "50%",
-        margin: "25px auto",
         padding: "25px",
-        border: "1px solid #3A3A3A",
+        border: `1px solid ${Colors.greyBorder}`,
         borderRadius: "5px",
       }}
     >
-      <Heading level={1} title="Pratical" />
+      <EducationalForm
+        data={[educationalInformation]}
+        onChange={(newData) => setEducationalInformation(newData[0])}
+      />
     </motion.section>
   );
 };

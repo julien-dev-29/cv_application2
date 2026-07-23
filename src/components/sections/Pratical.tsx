@@ -1,27 +1,32 @@
+import type React from "react";
+import type { PracticalInformation } from "../../types";
+import type { SetStateAction } from "react";
+import { PracticalForm } from "../forms/PraticalForm";
 import { motion } from "motion/react";
-import { Heading } from "../atoms/Heading";
+import { Colors } from "../../colors";
 
-export const Pratical = ({}) => {
+export const Practical = ({
+  practicalInformation,
+  setPracticalInformation,
+}: {
+  practicalInformation: PracticalInformation;
+  setPracticalInformation: React.Dispatch<SetStateAction<PracticalInformation>>;
+}) => {
   return (
     <motion.section
-      initial={{
-        scale: 0,
-      }}
-      animate={{
-        scale: 1,
-      }}
-      transition={{
-        duration: 0.3,
-      }}
+      initial={{ scale: 0 }}
+      animate={{ scale: 1 }}
+      transition={{ duration: 0.2 }}
       style={{
-        width: "50%",
-        margin: "25px auto",
         padding: "25px",
-        border: "1px solid #3A3A3A",
+        border: `1px solid ${Colors.greyBorder}`,
         borderRadius: "5px",
       }}
     >
-      <Heading level={1} title="Pratical" />
+      <PracticalForm
+        data={[practicalInformation]}
+        onChange={(newData) => setPracticalInformation(newData[0])}
+      />
     </motion.section>
   );
 };
